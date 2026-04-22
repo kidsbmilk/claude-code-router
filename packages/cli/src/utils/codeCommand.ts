@@ -22,6 +22,7 @@ export interface PresetConfig {
   [key: string]: any;
 }
 
+// 最终启动 claude
 export async function executeCodeCommand(
   args: string[] = [],
   presetConfig?: PresetConfig | null,

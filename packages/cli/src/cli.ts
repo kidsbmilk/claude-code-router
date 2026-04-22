@@ -294,6 +294,7 @@ async function main() {
 
         if (await waitForService()) {
           const codeArgs = process.argv.slice(3);
+          // 最终启动 claude
           executeCodeCommand(codeArgs);
         } else {
           console.error(
@@ -303,6 +304,7 @@ async function main() {
         }
       } else {
         const codeArgs = process.argv.slice(3);
+        // 最终启动 claude
         executeCodeCommand(codeArgs);
       }
       break;

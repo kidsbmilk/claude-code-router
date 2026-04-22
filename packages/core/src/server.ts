@@ -141,10 +141,11 @@ class Server {
         fastify.decorate('providerService', this.providerService);
         fastify.decorate('tokenizerService', this.tokenizerService);
         // Add router hook for main namespace
+        // 这里调用 router 是为了支持多租户/命名空间隔离，确保每个独立的配置组（比如你同时跑了两个不同配置的 CCR 实例）都能用自己的规则去路由。
         fastify.addHook('preHandler', async (req: any, reply: any) => {
           const url = new URL(`http://127.0.0.1${req.url}`);
-          if (url.pathname.endsWith("/v1/messages")) {
-            await router(req, reply, {
+          if (url.pathname.endsWith("/v1/messages")) { // 拦截 /v1/messages 请求
+            await router(req, reply, { // 调用 router 函数进行智能路由判断
               configService: this.configService,
               tokenizerService: this.tokenizerService,
             });
@@ -182,6 +183,7 @@ class Server {
       fastify.decorate('providerService', providerService);
       fastify.decorate('tokenizerService', tokenizerService);
       // Add router hook for namespace
+      // 这里调用 router 是一个全局兜底（Fallback）机制，专门用来处理那些没有命中特定命名空间、直接访问根路径的请求。
       fastify.addHook('preHandler', async (req: any, reply: any) => {
         const url = new URL(`http://127.0.0.1${req.url}`);
         if (url.pathname.endsWith("/v1/messages")) {

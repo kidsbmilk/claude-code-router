@@ -31,7 +31,7 @@ declare module "fastify" {
  * Coordinates the entire request processing flow: validate provider, handle request transformers,
  * send request, handle response transformers, format response
  */
-async function handleTransformerEndpoint(
+async function handleTransformerEndpoint( // 最核心的处理方法，转换Claude code请求，发送外部大模型请求，转换外部大模型的处理结果。
   req: FastifyRequest,
   reply: FastifyReply,
   fastify: FastifyInstance,
@@ -76,6 +76,7 @@ async function handleTransformerEndpoint(
     );
 
     // Process response transformer chain
+    // 转换外部大模型的返回结果
     const finalResponse = await processResponseTransformers(
       requestBody,
       response,
@@ -466,6 +467,7 @@ export const registerApiRoutes = async (
   fastify: FastifyInstance
 ) => {
   // Health and info endpoints
+  // 这里是真正的服务器注册的 endpoints
   fastify.get("/", async () => {
     return { message: "LLMs API", version };
   });
@@ -478,6 +480,9 @@ export const registerApiRoutes = async (
     fastify.transformerService.getTransformersWithEndpoint();
 
   for (const { transformer } of transformersWithEndpoint) {
+    // 比如：/Users/zhangzhen/zzworkspace/claude-code-router/packages/core/src/transformer/anthropic.transformer.ts
+    // 其中就有 endPoint = "/v1/messages";
+    // 最终的效果：这里注册了对 /v1/messages endpoints 的处理，处理最终由 anthropic.transformer.ts 里的代码完成。
     if (transformer.endPoint) {
       fastify.post(
         transformer.endPoint,

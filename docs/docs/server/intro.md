@@ -153,6 +153,7 @@ docker run -d -p 3456:3456 musistudio/claude-code-router
 
 ### Scenario 3: Secondary Development
 Build custom applications based on exposed APIs:
+主要是这三个api
 
 ```bash
 GET /api/config

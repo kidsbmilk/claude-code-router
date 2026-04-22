@@ -149,6 +149,7 @@ docker run -d -p 3456:3456 musistudio/claude-code-router
 
 ### 场景三：二次开发
 基于暴露的 API 构建自定义应用：
+主要是这三个api
 
 ```bash
 GET /api/config

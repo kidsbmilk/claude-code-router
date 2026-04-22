@@ -121,6 +121,7 @@ const getProjectSpecificRouter = async (
   return undefined; // Return undefined to use original configuration
 };
 
+// 智能路由（Intelligent Routing）。CCR 不仅仅是一个简单的“传声筒”，它具备动态分析请求内容的能力，并根据你预设的策略，将不同的任务分发给最合适的模型。
 const getUseModel = async (
   req: any,
   tokenCount: number,
